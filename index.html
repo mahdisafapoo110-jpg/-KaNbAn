@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141615">
+  <title>برد کانبان | فضای کار</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="نوار کناری">
+      <a class="brand" href="#" aria-label="برد کانبان">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">کارنما</span>
+      </a>
+
+      <div class="sidebar-label">فضای کار</div>
+      <div class="workspace-card">
+        <span class="workspace-icon" aria-hidden="true">ک</span>
+        <span class="workspace-copy"><strong>کارهای من</strong><small>برد شخصی</small></span>
+        <span class="workspace-dot" aria-hidden="true"></span>
+      </div>
+
+      <div class="sidebar-label board-label">بردها</div>
+      <div class="sidebar-link is-active" aria-current="page">
+        <span class="link-icon board-icon" aria-hidden="true"></span>
+        <span>برد کانبان</span>
+        <span class="active-indicator" aria-hidden="true"></span>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-spark" aria-hidden="true">✦</span>
+          <p>قدم‌های کوچک،<br>پیشرفت‌های بزرگ.</p>
+        </div>
+        <div class="profile">
+          <span class="avatar" aria-hidden="true">م</span>
+          <span class="profile-copy"><strong>فضای شخصی</strong><small>مدیریت کارها</small></span>
+          <span class="profile-menu" aria-hidden="true">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>فضای کار</span><span class="breadcrumb-divider">/</span><strong>برد کانبان</strong></div>
+        <div class="topbar-actions">
+          <span class="today-chip"><span class="status-pulse" aria-hidden="true"></span>همه‌چیز به‌روز است</span>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <button class="top-avatar" id="account-button" type="button" aria-label="ورود به حساب">م</button>
+        </div>
+      </header>
+
+      <section class="board-page" aria-labelledby="board-title">
+        <div class="board-heading">
+          <div class="heading-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span>فضای شخصی شما</div>
+            <h1 id="board-title">برد کانبان <span class="title-spark" aria-hidden="true">✳</span></h1>
+            <p>کارهایتان را مرتب کنید و با تمرکز پیش بروید.</p>
+          </div>
+          <button class="primary-button" id="add-task-button" type="button">
+            <span class="plus-icon" aria-hidden="true">+</span>
+            <span>افزودن کار</span>
+          </button>
+        </div>
+
+        <div class="board-meta">
+          <div class="board-meta-left">
+            <span class="board-view-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>نمای برد</span>
+            <span class="meta-separator" aria-hidden="true"></span>
+            <span class="task-total"><span id="total-count">۰</span> کار</span>
+          </div>
+          <span class="board-hint"><span class="hint-grip" aria-hidden="true">⠿</span> برای جابه‌جایی، کارت را بکشید</span>
+        </div>
+
+        <section class="kanban-board" aria-label="ستون‌های برد کانبان">
+          <section class="kanban-column" data-status="todo" aria-labelledby="todo-heading">
+            <header class="column-header">
+              <div class="column-title-wrap">
+                <span class="column-status status-todo" aria-hidden="true"></span>
+                <h2 id="todo-heading">برای انجام</h2>
+                <span class="column-count" data-count="todo">۰</span>
+              </div>
+              <button class="column-add" type="button" data-add-status="todo" aria-label="افزودن کار برای انجام">+</button>
+            </header>
+            <div class="task-list" data-list="todo"></div>
+            <button class="empty-add" type="button" data-add-status="todo"><span>+</span> افزودن کار</button>
+          </section>
+
+          <section class="kanban-column" data-status="doing" aria-labelledby="doing-heading">
+            <header class="column-header">
+              <div class="column-title-wrap">
+                <span class="column-status status-doing" aria-hidden="true"></span>
+                <h2 id="doing-heading">در حال انجام</h2>
+                <span class="column-count" data-count="doing">۰</span>
+              </div>
+              <button class="column-add" type="button" data-add-status="doing" aria-label="افزودن کار در حال انجام">+</button>
+            </header>
+            <div class="task-list" data-list="doing"></div>
+            <button class="empty-add" type="button" data-add-status="doing"><span>+</span> افزودن کار</button>
+          </section>
+
+          <section class="kanban-column" data-status="done" aria-labelledby="done-heading">
+            <header class="column-header">
+              <div class="column-title-wrap">
+                <span class="column-status status-done" aria-hidden="true"></span>
+                <h2 id="done-heading">انجام‌شده</h2>
+                <span class="column-count" data-count="done">۰</span>
+              </div>
+              <button class="column-add" type="button" data-add-status="done" aria-label="افزودن کار انجام‌شده">+</button>
+            </header>
+            <div class="task-list" data-list="done"></div>
+            <button class="empty-add" type="button" data-add-status="done"><span>+</span> افزودن کار</button>
+          </section>
+        </section>
+
+        <footer class="board-footer"><span class="footer-mark" aria-hidden="true">✦</span> کارهای حساب شما در همه دستگاه‌ها همگام می‌شوند.</footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form" method="dialog">
+      <div class="dialog-top">
+        <div>
+          <span class="dialog-eyebrow">برد کانبان</span>
+          <h2 id="dialog-title">افزودن کار تازه</h2>
+        </div>
+        <button class="dialog-close" type="button" id="close-dialog" aria-label="بستن">×</button>
+      </div>
+      <label class="field-label" for="task-title">عنوان کار</label>
+      <input id="task-title" name="title" type="text" maxlength="120" placeholder="مثلاً: آماده‌سازی ارائه" required autocomplete="off">
+      <label class="field-label" for="task-note">یادداشت کوتاه <span>(اختیاری)</span></label>
+      <textarea id="task-note" name="note" rows="3" maxlength="500" placeholder="جزئیات کوتاه کار را بنویسید..."></textarea>
+      <label class="field-label" for="task-status">ستون</label>
+      <select id="task-status" name="status">
+        <option value="todo">برای انجام</option>
+        <option value="doing">در حال انجام</option>
+        <option value="done">انجام‌شده</option>
+      </select>
+      <div class="dialog-actions">
+        <button class="secondary-button" type="button" id="cancel-dialog">انصراف</button>
+        <button class="primary-button dialog-submit" type="submit">ذخیره کار</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="task-dialog auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <form id="auth-request-form" class="auth-form">
+      <div class="dialog-top">
+        <div>
+          <span class="dialog-eyebrow">حساب شخصی</span>
+          <h2 id="auth-title">ورود با شماره تلفن</h2>
+        </div>
+        <button class="dialog-close" type="button" id="close-auth" aria-label="بستن">×</button>
+      </div>
+      <div id="auth-logged-in" hidden>
+        <p class="auth-account-phone" id="auth-account-phone"></p>
+        <button class="secondary-button" type="button" id="logout-button">خروج از حساب</button>
+      </div>
+      <div id="auth-login-fields">
+        <label class="field-label" for="phone-input">شماره تلفن</label>
+        <input id="phone-input" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="0912 345 6789" required>
+        <p class="auth-error" id="auth-error" role="alert"></p>
+        <button class="primary-button auth-submit" type="submit">دریافت کد ورود</button>
+      </div>
+    </form>
+    <form id="auth-verify-form" class="auth-form" hidden>
+      <div class="dialog-top">
+        <div>
+          <span class="dialog-eyebrow">تأیید هویت</span>
+          <h2>کد پیامک‌شده را وارد کنید</h2>
+        </div>
+      </div>
+      <label class="field-label" for="otp-input">کد ۶ رقمی</label>
+      <input id="otp-input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="۱۲۳۴۵۶" required>
+      <p class="auth-error" id="verify-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="secondary-button" type="button" id="back-to-phone">تغییر شماره</button>
+        <button class="primary-button auth-submit" type="submit">ورود به حساب</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
